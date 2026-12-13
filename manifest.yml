@@ -1,4 +1,3 @@
-# Replace app.id after `forge create` / `forge register` (needs Atlassian login + API token).
 modules:
   jira:issuePanel:
     - key: context-debt-panel
@@ -13,7 +12,7 @@ modules:
       name: Audit issue context
       function: audit-action
       actionVerb: GET
-      description: Scores a Jira issue for missing context (owner, acceptance criteria, recorded decisions, blockers, staleness) and returns concrete fixes.
+      description: Scores a Jira issue for missing context (owner, acceptance criteria, recorded decisions, links) and lists the gaps.
       inputs:
         issueKey:
           title: Issue key
@@ -35,20 +34,11 @@ modules:
         - Audit the context on this issue
       actions:
         - audit-issue-context
-      skills:
-        - context-audit-skill
-  rovo:skill:
-    - key: context-audit-skill
-      source:
-        dir: skills/context-audit
-      dependencies:
-        tools:
-          - action: audit-issue-context
-  function:
-    - key: resolver
-      handler: index.handler
-    - key: audit-action
-      handler: index.auditIssueAction
+function:
+  - key: resolver
+    handler: index.handler
+  - key: audit-action
+    handler: index.auditIssueAction
 resources:
   - key: main
     path: src/frontend.jsx
@@ -59,4 +49,4 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/REPLACE-AFTER-FORGE-CREATE
+  id: ari:cloud:ecosystem::app/7c9b3ed2-fb4d-4bf6-a9ea-4ad3fc1c4f83
