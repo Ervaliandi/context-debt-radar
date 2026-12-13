@@ -1,0 +1,1 @@
+{"dependencies":{"@forge/api":"^5.0.0","@forge/bridge":"^5.0.0","@forge/react":"^11.0.0","@forge/resolver":"^1.6.0","react":"^18.3.1"},"description":"Forge app that scores Jira issues for missing context and records decisions.","name":"context-debt-radar","private":true,"scripts":{"test":"node --test test/analyze.test.js"},"type":"module","version":"1.0.0"}

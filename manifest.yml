@@ -1,0 +1,62 @@
+# Replace app.id after `forge create` / `forge register` (needs Atlassian login + API token).
+modules:
+  jira:issuePanel:
+    - key: context-debt-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Context Debt Radar
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  action:
+    - key: audit-issue-context
+      name: Audit issue context
+      function: audit-action
+      actionVerb: GET
+      description: Scores a Jira issue for missing context (owner, acceptance criteria, recorded decisions, blockers, staleness) and returns concrete fixes.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key, e.g. PROJ-123
+  rovo:agent:
+    - key: context-debt-agent
+      name: Context Debt Radar
+      description: Audits a Jira issue for missing context before sprint planning, handoff, or escalation.
+      prompt: >
+        You are Context Debt Radar. When a user asks whether a Jira issue is
+        ready, clear, or safe to hand off, call the audit-issue-context action
+        with the issue key first. Report the score and grade, then the
+        high-severity gaps, then the single most valuable fix. Never invent
+        context that is not on the issue; missing means missing.
+      conversationStarters:
+        - Is PAY-42 ready to hand off?
+        - Audit the context on this issue
+      actions:
+        - audit-issue-context
+      skills:
+        - context-audit-skill
+  rovo:skill:
+    - key: context-audit-skill
+      source:
+        dir: skills/context-audit
+      dependencies:
+        tools:
+          - action: audit-issue-context
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: audit-action
+      handler: index.auditIssueAction
+resources:
+  - key: main
+    path: src/frontend.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/REPLACE-AFTER-FORGE-CREATE
