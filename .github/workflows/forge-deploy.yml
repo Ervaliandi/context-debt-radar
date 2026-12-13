@@ -1,0 +1,25 @@
+name: Forge deploy
+on: workflow_dispatch
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install -g @forge/cli@16
+      - run: forge settings set usage-analytics false
+      - run: npm install && npm test
+      - name: Register (first run only, writes app.id)
+        env: {FORGE_EMAIL: "${{ secrets.FORGE_EMAIL }}", FORGE_API_TOKEN: "${{ secrets.FORGE_API_TOKEN }}"}
+        run: |
+          if grep -q REPLACE manifest.yml; then forge register "Context Debt Radar" --non-interactive -y --personal || forge register --non-interactive -y; fi
+          grep -A2 '^app:' manifest.yml
+      - name: Lint + deploy dev + production
+        env: {FORGE_EMAIL: "${{ secrets.FORGE_EMAIL }}", FORGE_API_TOKEN: "${{ secrets.FORGE_API_TOKEN }}"}
+        run: |
+          forge lint || true
+          forge deploy -e development --non-interactive
+          forge deploy -e production --non-interactive
+      - name: Show manifest with real app.id
+        run: cat manifest.yml
