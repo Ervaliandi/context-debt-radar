@@ -1,7 +1,9 @@
-import Resolver from '@forge/resolver';
-import api, { route } from '@forge/api';
+import ResolverModule from '@forge/resolver';
+import apiModule, { route } from '@forge/api';
 import { analyzeIssue, decisionRecord } from './analyze.js';
 
+const Resolver = ResolverModule.default || ResolverModule;
+const api = apiModule.default || apiModule;
 const resolver = new Resolver();
 
 async function fetchIssue(key) {
