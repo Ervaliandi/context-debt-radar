@@ -13,7 +13,10 @@ jobs:
       - name: Register (first run only, writes app.id)
         env: {FORGE_EMAIL: "${{ secrets.FORGE_EMAIL }}", FORGE_API_TOKEN: "${{ secrets.FORGE_API_TOKEN }}"}
         run: |
-          if grep -q REPLACE manifest.yml; then forge register "Context Debt Radar" --non-interactive -y --personal || forge register --non-interactive -y; fi
+          if grep -q REPLACE manifest.yml; then
+            forge developer-spaces create "SR A" --non-interactive || true
+            forge register "Context Debt Radar" --non-interactive -y --personal || forge register --non-interactive -y
+          fi
           grep -A2 '^app:' manifest.yml
       - name: Lint + deploy dev + production
         env: {FORGE_EMAIL: "${{ secrets.FORGE_EMAIL }}", FORGE_API_TOKEN: "${{ secrets.FORGE_API_TOKEN }}"}
