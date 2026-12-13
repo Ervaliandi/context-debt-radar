@@ -14,8 +14,8 @@ jobs:
         env: {FORGE_EMAIL: "${{ secrets.FORGE_EMAIL }}", FORGE_API_TOKEN: "${{ secrets.FORGE_API_TOKEN }}"}
         run: |
           if grep -q REPLACE manifest.yml; then
-            forge developer-spaces create "SR A" --non-interactive || true
-            forge register "Context Debt Radar" --non-interactive -y --personal || forge register --non-interactive -y
+            # Developer Space: SR A
+            forge register "Context Debt Radar" --non-interactive -y --developer-space-id efb18b26-c18d-4400-8827-39aa83387c24
           fi
           grep -A2 '^app:' manifest.yml
       - name: Lint + deploy dev + production
